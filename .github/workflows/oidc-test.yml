@@ -20,13 +20,6 @@ jobs:
       - name: fast_checkout
         uses: actions/checkout@v4
 
-      - name: collect-mindie
-        id: collect-mindie
-        uses: lb-actions/openlibing-metadata-collect@v1.0.1
-        with:
-          testcase-path: ./tests/noini
-          # pytest-config-file: ""
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -36,11 +29,17 @@ jobs:
         run: |
           pip install pytest
 
+      - name: collect-mindie
+        id: collect-mindie
+        uses: lb-actions/openlibing-metadata-collect@v1.0.1
+        with:
+          testcase-path: ./tests/noini
+          # pytest-config-file: ""
+
       - name: generate-xml
         continue-on-error: true
         run: |
           pytest ./tests --junitxml=/tmp/test_result_WejsKsE.xml
-
 
       - name: print-metadata-filepath
         run: |
