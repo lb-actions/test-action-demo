@@ -40,7 +40,7 @@ jobs:
 
       # ============ 能力 1：生成 map（covdata + covstub -> map） ============
       - name: '1. Generate test case map (covdata + covstub -> map)'
-        uses: lb-actions/precision-test@v1.1.0
+        uses: lb-actions/precision-test@v1.1.1
         with:
           repo: verl
           build-map: 'true'
@@ -80,7 +80,7 @@ jobs:
       # ============ 能力 2：推荐用例（covdata + covstub + map + PR #8774） ============
       - name: '2. Recommend test cases (covdata + covstub + map + PR)'
         id: precision
-        uses: lb-actions/precision-test@v1.1.0
+        uses: lb-actions/precision-test@v1.1.1
         with:
           repo: verl
           github-pr: verl-project/verl#${{ github.event.inputs.pr-number || '8774' }}
