@@ -1,4 +1,4 @@
-name: verl precision-test (v1.1.0)
+name: verl precision-test (v1.1.2)
 
 # 验证 lb-actions/precision-test@v1.1.0 对 verl 仓库（https://github.com/verl-project/verl）
 # 的两个能力，样例数据针对真实 PR verl-project/verl#8774
@@ -40,7 +40,7 @@ jobs:
 
       # ============ 能力 1：生成 map（covdata + covstub -> map） ============
       - name: '1. Generate test case map (covdata + covstub -> map)'
-        uses: lb-actions/precision-test@v1.1.1
+        uses: lb-actions/precision-test@v1.1.2
         with:
           repo: verl
           build-map: 'true'
@@ -80,7 +80,7 @@ jobs:
       # ============ 能力 2：推荐用例（covdata + covstub + map + PR #8774） ============
       - name: '2. Recommend test cases (covdata + covstub + map + PR)'
         id: precision
-        uses: lb-actions/precision-test@v1.1.1
+        uses: lb-actions/precision-test@v1.1.2
         with:
           repo: verl
           github-pr: verl-project/verl#${{ github.event.inputs.pr-number || '8774' }}
