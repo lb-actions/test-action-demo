@@ -29,12 +29,11 @@ jobs:
         run: |
           pip install pytest
 
-      - name: collect-mindie
-        id: collect-mindie
+      - name: 测试无ini文件
+        id: collect-noini
         uses: lb-actions/openlibing-metadata-collect@v1.0.1
         with:
           testcase-path: ./tests/noini
-          # pytest-config-file: ""
 
       - name: generate-xml
         continue-on-error: true
@@ -43,16 +42,16 @@ jobs:
 
       - name: print-metadata-filepath
         run: |
-          echo "mindie: ${{ steps.collect-mindie.outputs.metadata-output-path }}"
+          echo "mindie: ${{ steps.collect-noini.outputs.metadata-output-path }}"
 
       - name: print-content
-        run: cat ${{ steps.collect-mindie.outputs.metadata-output-path }}
+        run: cat ${{ steps.collect-noini.outputs.metadata-output-path }}
 
       - name: openlibing-upload-reports-with-oidc
         uses: lb-actions/openlibing-upload-reports@v1.0.1
         with:
           files: >
-            ${{ steps.collect-mindie.outputs.metadata-output-path }}
+            ${{ steps.collect-noini.outputs.metadata-output-path }}
             /tmp/test_result_WejsKsE.xml
           github-token: ${{ secrets.mytoken }}
 
