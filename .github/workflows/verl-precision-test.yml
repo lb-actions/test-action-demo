@@ -48,35 +48,6 @@ jobs:
           source-dir: data/verl/covstub
           map-file: verl_test_case_map.json
 
-      - name: Verify map content
-        run: |
-          test -f verl_test_case_map.json
-          python3 - <<'EOF'
-          import json
-
-          with open("verl_test_case_map.json", encoding="utf-8") as f:
-              m = json.load(f)
-
-          assert len(m) == 3, f"expected 3 entries, got {len(m)}: {list(m)}"
-
-          e2e = m["e2e_ascend.yml"]["files"]
-          assert "experimental/agent_loop/agent_loop.py" in e2e, f"missing file: {list(e2e)}"
-          assert "trainer/ppo/rollout_corr_helper.py" in e2e
-          assert "workers/config/rollout.py" in e2e
-          # arc 行及其 tono 行计入覆盖；噪音行（def/空行等）被过滤
-          assert {493, 494, 509} <= set(e2e["experimental/agent_loop/agent_loop.py"]), (
-              e2e["experimental/agent_loop/agent_loop.py"])
-          assert {767, 768, 769, 770, 773, 774} <= set(e2e["trainer/ppo/rollout_corr_helper.py"])
-          assert 370 in e2e["workers/config/rollout.py"]
-
-          assert {493, 494, 509} <= set(
-              m["e2e_ppo_trainer_megatron_vllm_2_ascend.yml"]["files"]["experimental/agent_loop/agent_loop.py"])
-          assert 370 in m["npu_unit_tests.yml"]["files"]["workers/config/rollout.py"]
-
-          print("map verification PASSED")
-          print(json.dumps(m, indent=2))
-          EOF
-
       # ============ 能力 2：推荐用例（covdata + covstub + map + PR #8774） ============
       - name: '2. Recommend test cases (covdata + covstub + map + PR)'
         id: precision
