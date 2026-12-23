@@ -155,6 +155,7 @@ class TestDemoExecutionMultiDevice:
 
     @pytest.mark.case_info(level="P0", type="Functional")
     @pytest.mark.env(template=ENV_TEMPLATES["self_test_multi_type"])
+    @pytest.mark.remote_run
     def test_single_multi_device_local(self, environments, logger):
         """单台设备不用指定env的name，使用environment直接执行"""
         logger.info("======== test_single_device_local execute =========")
